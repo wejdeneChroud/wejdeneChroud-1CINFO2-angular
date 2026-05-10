@@ -1,0 +1,7 @@
+.form-control:read-only {
+  background-color: #e9ecef;
+}
+
+.invalid-feedback {
+  display: block;
+}

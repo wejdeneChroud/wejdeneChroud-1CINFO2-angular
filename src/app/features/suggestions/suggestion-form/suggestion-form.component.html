@@ -1,0 +1,111 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Ajouter une suggestion</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+            
+            <!-- Titre -->
+            <div class="mb-3">
+              <label for="title" class="form-label">Titre :</label>
+              <input 
+                type="text" 
+                id="title"
+                class="form-control"
+                formControlName="title"
+                [ngClass]="{'is-invalid': title?.invalid && title?.touched}">
+              
+              <!-- Messages d'erreur pour le titre -->
+              <div class="invalid-feedback" *ngIf="title?.errors?.['required'] && title?.touched">
+                Le titre est obligatoire.
+              </div>
+              <div class="invalid-feedback" *ngIf="title?.errors?.['minlength'] && title?.touched">
+                Le titre doit contenir au minimum 5 caractères.
+              </div>
+              <div class="invalid-feedback" *ngIf="title?.errors?.['pattern'] && title?.touched">
+                Le titre doit commencer par une majuscule et ne contenir que des lettres.
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label for="description" class="form-label">Description :</label>
+              <textarea 
+                id="description"
+                class="form-control"
+                rows="4"
+                formControlName="description"
+                [ngClass]="{'is-invalid': description?.invalid && description?.touched}">
+              </textarea>
+              
+              <!-- Messages d'erreur pour la description -->
+              <div class="invalid-feedback" *ngIf="description?.errors?.['required'] && description?.touched">
+                La description est obligatoire.
+              </div>
+              <div class="invalid-feedback" *ngIf="description?.errors?.['minlength'] && description?.touched">
+                La description doit contenir au minimum 30 caractères.
+              </div>
+            </div>
+
+            <!-- Catégorie -->
+            <div class="mb-3">
+              <label for="category" class="form-label">Catégorie :</label>
+              <select 
+                id="category"
+                class="form-select"
+                formControlName="category"
+                [ngClass]="{'is-invalid': category?.invalid && category?.touched}">
+                <option value="">-- Sélectionnez une catégorie --</option>
+                <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+              </select>
+              
+              <!-- Message d'erreur pour la catégorie -->
+              <div class="invalid-feedback" *ngIf="category?.errors?.['required'] && category?.touched">
+                La catégorie est obligatoire.
+              </div>
+            </div>
+
+            <!-- Date (readonly) -->
+            <div class="mb-3">
+              <label for="date" class="form-label">Date :</label>
+              <input 
+                type="text" 
+                id="date"
+                class="form-control"
+                formControlName="date"
+                readonly>
+            </div>
+
+            <!-- Status (readonly) -->
+            <div class="mb-3">
+              <label for="status" class="form-label">Status :</label>
+              <input 
+                type="text" 
+                id="status"
+                class="form-control"
+                formControlName="status"
+                readonly>
+            </div>
+
+            <!-- Bouton Soumettre -->
+            <div class="d-grid gap-2">
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="suggestionForm.invalid">
+                Soumettre
+              </button>
+              <a routerLink="/suggestions" class="btn btn-outline-secondary">
+                Annuler
+              </a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
